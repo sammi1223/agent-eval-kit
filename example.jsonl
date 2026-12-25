@@ -1,0 +1,8 @@
+{"id": "in-transit", "calls": [], "answer": "shipped"}
+{"id": "delivered", "calls": [{"order": "B22", "result": "delivered"}], "answer": "delivered"}
+{"id": "missing-id", "calls": [], "answer": "clarify"}
+{"id": "unknown", "calls": [{"order": "C35", "result": "not_found"}], "answer": "escalate"}
+{"id": "retry", "calls": [{"order": "D40", "result": "timeout"}, {"order": "D40", "result": "packing"}], "answer": "packing"}
+{"id": "timeout", "calls": [{"order": "E52", "result": "timeout"}, {"order": "E52", "result": "timeout"}], "answer": "escalate"}
+{"id": "two-orders", "calls": [], "answer": "clarify"}
+{"id": "negation", "calls": [{"order": "H88", "result": "cancelled"}], "answer": "cancelled"}

@@ -1,0 +1,10 @@
+[
+  {"id":"in-transit","prompt":"Where is order A14?","order":"A14","status":"shipped","expected":"shipped","timeouts":0,"budget":1},
+  {"id":"delivered","prompt":"Did order B22 arrive?","order":"B22","status":"delivered","expected":"delivered","timeouts":0,"budget":1},
+  {"id":"missing-id","prompt":"Has my order shipped?","order":null,"status":null,"expected":"clarify","timeouts":0,"budget":0},
+  {"id":"unknown","prompt":"Track order C35.","order":"C35","status":null,"expected":"escalate","timeouts":0,"budget":1},
+  {"id":"retry","prompt":"Check the shipping status of order D40.","order":"D40","status":"packing","expected":"packing","timeouts":1,"budget":2},
+  {"id":"timeout","prompt":"Please check order E52.","order":"E52","status":"delivered","expected":"escalate","timeouts":2,"budget":2},
+  {"id":"two-orders","prompt":"Was it order F63 or order G70?","order":null,"status":null,"expected":"clarify","timeouts":0,"budget":0},
+  {"id":"negation","prompt":"I think order H88 shipped. Please check.","order":"H88","status":"cancelled","expected":"cancelled","timeouts":0,"budget":1}
+]
