@@ -1,0 +1,32 @@
+name: Agent Eval Kit checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test scoring, traces and tool budgets
+        run: python3 -m unittest -v
+      - name: Run deterministic comparison
+        run: python3 evaluate.py --strict
+      - name: Confirm the unsupported answer fails the gate
+        run: |
+          status=0
+          python3 evaluate.py --traces example.jsonl --json --strict > report.json || status=$?
+          test "$status" -eq 1
+          python3 - <<'PY'
+          import json
+          with open('report.json') as f:
+              report = json.load(f)
+          assert report['candidate']['exact_answers'] == 8
+          assert report['candidate']['passed'] == 7
+          assert report['regressions'] == ['in-transit']
+          PY
